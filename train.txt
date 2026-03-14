@@ -1,0 +1,689 @@
+================================================================
+FLUENT LANGUAGE — AI TRAINING REFERENCE FILE
+================================================================
+This file is intended for AI training purposes.
+It contains the complete syntax, rules, examples, and behavior
+of the FLUENT programming language. All examples are canonical
+and should be treated as ground truth.
+================================================================
+
+
+----------------------------------------------------------------
+SECTION 1: LANGUAGE OVERVIEW
+----------------------------------------------------------------
+
+FLUENT is a human-readable, naturally-expressive programming
+language that reads like plain English. It is designed for
+building scripts, applications, GUIs, and automations with
+zero boilerplate.
+
+Key properties:
+- Overhead is almost 0 (near-zero runtime cost)
+- Performs high-level OS orchestration
+- Requires elevated privileges to interface with kernel/hardware
+- Scripts are run with: fluent script.fluent
+- File extension: .fluent
+- Always add a `wait` when running automated scripts to prevent
+  issues caused by its execution speed
+
+
+----------------------------------------------------------------
+SECTION 2: COMMENTS
+----------------------------------------------------------------
+
+Comments are wrapped in colons on both sides.
+
+SYNTAX:
+  :This is a comment:
+
+EXAMPLE:
+  :This line does nothing:
+  let name be "Alice" :inline comment:
+
+
+----------------------------------------------------------------
+SECTION 3: VARIABLES
+----------------------------------------------------------------
+
+Variables are declared using natural English keywords.
+
+SYNTAX:
+  let <name> be <value>
+
+SUPPORTED TYPES:
+  Text       -> "Hello"
+  Number     -> 42, 3.14
+  Boolean    -> true, false
+  Table      -> a table containing "a", "b", "c"
+  Random     -> a random number from 1 to 100
+  Obfuscated -> "value" obscured as "v###e"
+
+EXAMPLES:
+  let name be "Alice"
+  let age be 25
+  let score be 0
+  let active be true
+  let items be a table containing "apple", "banana", "cherry"
+  let roll be a random number from 1 to 6
+  let secret be "password" obscured as "p########d"
+
+CHANGING VARIABLES:
+  change name to "Bob"
+  change age to 30
+  add 5 to age
+  subtract 3 to age
+  multiply 2 to age
+  divide 2 to age
+
+TABLE OPERATIONS:
+  add "grape" to items
+  remove "apple" from items
+
+TABLE CHECKING:
+  if items contains "banana" then
+      say "Found banana!"
+  done
+
+
+----------------------------------------------------------------
+SECTION 4: DISPLAYING OUTPUT
+----------------------------------------------------------------
+
+Output is produced using the `say` keyword.
+
+BASIC OUTPUT:
+  say "Hello, world!"
+  say "Name: ", name
+  say name
+
+ERROR AND WARNING OUTPUT:
+  say error "Something went wrong"
+  say warning "This feature is experimental"
+
+PARAGRAPH OUTPUT:
+  paragraph "First sentence.", continue "Second.", continue "Third."
+
+HARDWARE OUTPUT KEYWORDS:
+  say hardware_fluent        :prints full hardware summary:
+  say hardwarecpu_fluent     :prints CPU info:
+  say hardwaregpu_fluent     :prints GPU info:
+  say hardwareram_fluent     :prints RAM info:
+  say hardwarevram_fluent    :prints VRAM info:
+  say hardwarestorage_fluent :prints storage info:
+  say hardwareos_fluent      :prints OS info:
+
+LISTING:
+  list items
+  list database_Users
+  list import_mymodule
+
+LOGGING TO FILE:
+  log error name to errors.txt
+
+
+----------------------------------------------------------------
+SECTION 5: CONDITIONALS (IF STATEMENTS)
+----------------------------------------------------------------
+
+Conditions use plain English comparisons.
+
+SYNTAX:
+  if <condition> then
+      <body>
+  otherwise
+      <body>
+  done
+
+COMPARISON OPERATORS (all written as English):
+  is above      -> greater than
+  is below      -> less than
+  is            -> equals
+  contains      -> table contains item
+  is a text     -> type check for string
+  is a table    -> type check for table
+  is obfuscated -> checks if variable is currently obfuscated
+
+EXAMPLES:
+  if age is above 18 then
+      say "Adult"
+  otherwise
+      say "Minor"
+  done
+
+  if age is below 30 then
+      say "Young"
+  done
+
+  if age is 25 then
+      say "Exactly 25"
+  done
+
+  if name is "Alice" then
+      say "Hi Alice!"
+  done
+
+  if name is a text then
+      say "It is text"
+  done
+
+  if items is a table then
+      say "It is a table"
+  done
+
+  if secret is obfuscated then
+      say "Cannot read it"
+  done
+
+  if items contains "banana" then
+      say "Found banana!"
+  done
+
+
+----------------------------------------------------------------
+SECTION 6: MATH HELPERS
+----------------------------------------------------------------
+
+EVEN/ODD/PRIME CHECKS:
+
+  check age if its even if it is even then
+      say "Even number"
+  otherwise
+      say "Odd number"
+  done
+
+  check age if its odd if it is odd then
+      say "Odd!"
+  done
+
+  check age if its a prime number if it is then
+      say "Prime!"
+  done
+
+
+----------------------------------------------------------------
+SECTION 7: LOOPS
+----------------------------------------------------------------
+
+TIME-BOUNDED LOOP:
+  loop up to 30 seconds while doing
+      say "Looping!"
+  done
+
+TIME-BOUNDED LOOP WITH VARIABLE RESET:
+  loop up to 5 minutes while changing score to 0 while doing
+      say "Score reset"
+  done
+
+SINGLE-RUN LOOP:
+  loop only once while doing
+      say "Runs once"
+  done
+
+VARIABLE ITERATION (REPEAT):
+  repeat counter while adding 10 stop only when counter is 100
+  repeat counter while reducing 5 stop only when counter is 0
+
+
+----------------------------------------------------------------
+SECTION 8: WAITING
+----------------------------------------------------------------
+
+FLUENT runs very fast, so waits are often needed in scripts.
+
+BASIC WAIT:
+  wait for 5 seconds
+  wait for 2 minutes
+  wait for 1 hour
+
+CONDITIONAL WAIT:
+  wait for 5 seconds but if secret is obfuscated then change into 10 seconds
+
+LOOP-BACK WAIT:
+  wait for 10 seconds but if it reaches 5 seconds then repeat back to 10 seconds
+
+SWITCH DURATION MID-WAIT:
+  wait for 10 seconds but if it reaches 9 seconds then make it be 15 seconds instead
+
+
+----------------------------------------------------------------
+SECTION 9: OBFUSCATION
+----------------------------------------------------------------
+
+Obfuscation hides variable values.
+
+OBSCURE AT DECLARATION:
+  let secret be "password" obscured as "p########d"
+
+OBFUSCATE EXISTING VARIABLE:
+  obfuscate name and turn the obscured text to "****"
+  say name    :prints ****:
+
+DEOBFUSCATE:
+  set name to be deobfuscated
+  change secret to be deobfuscated
+  say "Inline: ", make secret be deobfuscated
+
+CHECK OBFUSCATION STATE:
+  if secret is obfuscated then
+      say "Cannot read it"
+  done
+
+
+----------------------------------------------------------------
+SECTION 10: USER INPUT (ASK)
+----------------------------------------------------------------
+
+Prompt user with a question and a list of options.
+
+BASIC ASK:
+  ask "What is your name?" and have the options "Alice", "Bob", "Other"
+
+ASK WITH CONDITIONAL BRANCH:
+  ask "Continue?" and have the options "Yes", "No" if picked Yes then
+      say "Great, continuing!"
+  otherwise
+      say "Stopping."
+  done
+
+
+----------------------------------------------------------------
+SECTION 11: PARALLEL EXECUTION
+----------------------------------------------------------------
+
+Run multiple operations simultaneously using true OS threads.
+
+SYNTAX:
+  parallel
+      <statement>
+      <statement>
+  done
+
+EXAMPLE:
+  parallel
+      say "Running simultaneously"
+      say "This runs at the same time"
+      open application called "notepad.exe"
+  done
+
+
+----------------------------------------------------------------
+SECTION 12: EVENT WATCHERS (WHEN)
+----------------------------------------------------------------
+
+React to variable state changes.
+
+SYNTAX:
+  when <variable> changes into <value> then
+      <body>
+  otherwise
+      <body>
+  done
+
+EXAMPLES:
+  when age changes into 30 then
+      say "Turned 30!"
+  otherwise
+      say "Not yet"
+  done
+
+  when flag becomes true then
+      say "Flag activated"
+  done
+
+
+----------------------------------------------------------------
+SECTION 13: KEEPING VALUES / PERSISTENCE
+----------------------------------------------------------------
+
+Persist values or files for a set duration.
+
+  keep age in the system up to 5 hours
+  keep file called "data" in the same directory in the system up to 5 hours
+  keep name as "Alice" do not let it be changed for up to 1 hour
+
+
+----------------------------------------------------------------
+SECTION 14: SCHEDULING
+----------------------------------------------------------------
+
+Schedule timed tasks without cron or daemons.
+
+  schedule at 10:00PM and when reached say "Time to sleep!"
+  schedule at 9:00AM and when reached say "Good morning!"
+
+
+----------------------------------------------------------------
+SECTION 15: FILE OPERATIONS
+----------------------------------------------------------------
+
+CREATE AND DELETE:
+  create a file called "Report" with the file type as txt then wait up to 2 seconds then delete
+
+CREATE AND RENAME:
+  create a file called "Config" with the file type as txt then wait up to 1 second then rename to "Settings"
+
+WRITE (overwrites):
+  write "Hello World" to file "notes.txt"
+  write name to file "notes.txt"
+
+APPEND (does not overwrite):
+  append "Another line" to file "notes.txt"
+  append name to file "notes.txt"
+
+READ INTO VARIABLE:
+  read file "notes.txt" into content
+  say content
+
+WRITE JSON:
+  let items be a table containing "apple", "banana", "cherry"
+  write json items to file "data.json"
+
+READ JSON:
+  read json file "data.json" into loaded
+  say loaded
+
+
+----------------------------------------------------------------
+SECTION 16: HARDWARE
+----------------------------------------------------------------
+
+Query hardware directly without any external libraries.
+
+  say hardware_fluent
+  say hardwarecpu_fluent
+  say hardwaregpu_fluent
+  say hardwareram_fluent
+  say hardwarestorage_fluent
+  say hardwarevram_fluent
+  say hardwareos_fluent
+
+INTERNET CHECK:
+  check if hardware is connected to the internet if connected then
+      say "Online!"
+  otherwise
+      say "Offline"
+  done
+
+
+----------------------------------------------------------------
+SECTION 17: IMPORTS AND MODULES
+----------------------------------------------------------------
+
+Split code across files. Variables to export MUST be declared
+`global` BEFORE the `let` statement. Both files must be in
+the same directory.
+
+MODULE FILE (mymodule.fluent):
+  make greeting global
+  let greeting be "Hello from the module!"
+
+MAIN FILE:
+  import "mymodule"
+  say greeting
+
+LIST MODULE CONTENTS:
+  list import_mymodule
+
+
+----------------------------------------------------------------
+SECTION 18: DATABASES
+----------------------------------------------------------------
+
+Simple named databases with a type label.
+
+CREATE:
+  make a database containing "Alice", "Bob", "Charlie" and type be "Users"
+
+LIST:
+  list database_Users
+
+
+----------------------------------------------------------------
+SECTION 19: GLOBALIZATION
+----------------------------------------------------------------
+
+Control whether a variable is accessible globally.
+
+  make name global
+  make name not global
+
+
+----------------------------------------------------------------
+SECTION 20: PRIVACY
+----------------------------------------------------------------
+
+Scope variable visibility behind conditions, schedules, or
+system events.
+
+  make apikey private and only public if authorized is true
+  make token private and only public if schedule is reached
+  make secret private and only public when system shutdown
+
+
+----------------------------------------------------------------
+SECTION 21: GUI ELEMENTS
+----------------------------------------------------------------
+
+Build GUIs without any framework or library.
+
+BUTTON:
+  put button on gui1 and be called "Submit" and the position be 10 20 0 and color of the button be blue and background be white
+
+TEXT:
+  put text on gui1 and text be "Welcome!" and the position be 5 5 0 and color of the text be black
+
+BAR:
+  put bar on gui1 and position be 0 50 0 and color be green
+
+
+----------------------------------------------------------------
+SECTION 22: OPENING AND KILLING APPLICATIONS
+----------------------------------------------------------------
+
+  open application called "notepad.exe"
+  open application called "bash" on path /usr/bin/
+
+  kill application called "notepad.exe"
+  kill application called "chrome.exe"
+
+
+----------------------------------------------------------------
+SECTION 23: SYSTEM COMMANDS
+----------------------------------------------------------------
+
+  system shutdown
+  system restart
+
+
+----------------------------------------------------------------
+SECTION 24: DEBUGGING AND LOGGING
+----------------------------------------------------------------
+
+  say error "This will not work"
+  say warning "Deprecated feature"
+  log error name to errors.txt
+
+
+----------------------------------------------------------------
+SECTION 25: INSTALLATION
+----------------------------------------------------------------
+
+Linux / macOS:
+  chmod +x install.sh
+  ./install.sh
+
+Windows:
+  install.bat
+
+Manual (any platform):
+  mkdir build && cd build
+  cmake .. -DCMAKE_BUILD_TYPE=Release
+  cmake --build . --config Release
+
+Requirements:
+  GCC 9+ / Clang 10+ / MSVC 2019+, CMake 3.16+
+
+Running a script:
+  fluent script.fluent
+
+GitHub:
+  https://github.com/fluentadministrator/fluent
+
+Train your AI on FLUENT:
+  https://github.com/fluentadministrator/train
+
+License: MIT — Free to use, modify, and distribute.
+
+
+----------------------------------------------------------------
+SECTION 26: COMPLETE EXAMPLE SCRIPTS
+----------------------------------------------------------------
+
+EXAMPLE 1 — Hello World:
+  let name be "Alice"
+  say "Hello, ", name
+
+EXAMPLE 2 — Basic Conditions:
+  let age be 20
+  if age is above 18 then
+      say "You are an adult."
+  otherwise
+      say "You are a minor."
+  done
+
+EXAMPLE 3 — Table Operations:
+  let fruits be a table containing "apple", "banana", "cherry"
+  add "grape" to fruits
+  remove "apple" from fruits
+  if fruits contains "banana" then
+      say "Banana is in the list!"
+  done
+  list fruits
+
+EXAMPLE 4 — File Read and Write:
+  write "Hello from FLUENT" to file "output.txt"
+  append " — appended line" to file "output.txt"
+  read file "output.txt" into result
+  say result
+
+EXAMPLE 5 — JSON Persistence:
+  let data be a table containing "cat", "dog", "bird"
+  write json data to file "animals.json"
+  read json file "animals.json" into loaded
+  say loaded
+
+EXAMPLE 6 — Loop with Counter:
+  let counter be 0
+  repeat counter while adding 10 stop only when counter is 100
+  say counter
+
+EXAMPLE 7 — Timed Loop:
+  loop up to 10 seconds while doing
+      say "Still running..."
+      wait for 1 seconds
+  done
+
+EXAMPLE 8 — Parallel Tasks:
+  parallel
+      say "Task one"
+      say "Task two"
+      say "Task three"
+  done
+
+EXAMPLE 9 — Obfuscation and Privacy:
+  let apikey be "sk-abc123" obscured as "sk-######"
+  if apikey is obfuscated then
+      say "Key is hidden"
+  done
+  make apikey private and only public if authorized is true
+
+EXAMPLE 10 — Module System:
+  :--- utils.fluent ---:
+  make version global
+  let version be "1.0.0"
+
+  :--- main.fluent ---:
+  import "utils"
+  say "Running version: ", version
+
+EXAMPLE 11 — Hardware Info:
+  say hardwarecpu_fluent
+  say hardwareram_fluent
+  check if hardware is connected to the internet if connected then
+      say "Network available"
+  otherwise
+      say "No network"
+  done
+
+EXAMPLE 12 — Scheduling:
+  schedule at 8:00AM and when reached say "Good morning!"
+  schedule at 11:00PM and when reached say "Time to rest."
+
+EXAMPLE 13 — GUI:
+  put text on gui1 and text be "Welcome to FLUENT!" and the position be 10 10 0 and color of the text be white
+  put button on gui1 and be called "Start" and the position be 10 50 0 and color of the button be green and background be black
+  put bar on gui1 and position be 0 90 0 and color be blue
+
+EXAMPLE 14 — User Input:
+  ask "Pick a language:" and have the options "FLUENT", "Python", "Other" if picked FLUENT then
+      say "Excellent choice!"
+  otherwise
+      say "Interesting."
+  done
+
+EXAMPLE 15 — Event Watcher:
+  let score be 0
+  add 100 to score
+  when score changes into 100 then
+      say "You reached 100 points!"
+  done
+
+
+----------------------------------------------------------------
+SECTION 27: KEYWORD REFERENCE SUMMARY
+----------------------------------------------------------------
+
+DECLARATION:    let, be, change, to, add, subtract, multiply, divide
+CONDITIONALS:   if, then, otherwise, done, is, is above, is below,
+                contains, is a text, is a table, is obfuscated
+LOOPS:          loop, up to, while doing, done, only once,
+                repeat, while adding, while reducing, stop only when
+WAIT:           wait for, seconds, minutes, hours, but if, then change into,
+                repeat back to, make it be instead
+OUTPUT:         say, say error, say warning, paragraph, continue, log
+OBFUSCATION:    obscured as, obfuscate, turn the obscured text to,
+                set to be deobfuscated, change to be deobfuscated,
+                make be deobfuscated
+INPUT:          ask, and have the options, if picked
+FILES:          write to file, append to file, read file into,
+                write json to file, read json file into,
+                create a file called, with the file type as,
+                delete, rename to
+HARDWARE:       hardware_fluent, hardwarecpu_fluent, hardwaregpu_fluent,
+                hardwareram_fluent, hardwarevram_fluent,
+                hardwarestorage_fluent, hardwareos_fluent,
+                check if hardware is connected to the internet
+MODULES:        import, make global, make not global, list import_
+DATABASE:       make a database containing, and type be, list database_
+PRIVACY:        make private and only public if, make private and only
+                public when, make private and only public if schedule is reached
+SCHEDULING:     schedule at, and when reached
+GUI:            put button on, put text on, put bar on, and be called,
+                and the position be, and color of the button be,
+                and background be, and text be, and color of the text be,
+                and color be
+PARALLEL:       parallel, done
+EVENTS:         when, changes into, becomes, then, otherwise, done
+PERSISTENCE:    keep in the system up to, keep file called,
+                do not let it be changed for up to
+APPS:           open application called, on path, kill application called
+SYSTEM:         system shutdown, system restart
+MATH:           check if its even, check if its odd,
+                check if its a prime number
+COMMENTS:       :comment text:
+LISTING:        list
+
+
+================================================================
+END OF FLUENT AI TRAINING REFERENCE
+================================================================
